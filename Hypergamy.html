@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYPERGAMY | Understanding Relationships</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #10100f;
+    color: #eee8dc;
+    font-family: 'Inter', sans-serif;
+}
+
+nav {
+    height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    border-bottom: 1px solid #333027;
+    position: sticky;
+    top: 0;
+    background: #10100f;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 5px;
+    font-size: 23px;
+    color: #d5b779;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #d5b779;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 12%;
+    background:
+    linear-gradient(90deg, #10100f 20%, #10100fbb 65%, #10100f55),
+    url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.eyebrow {
+    color: #d5b779;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 8vw, 105px);
+    line-height: 1;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+h1 span {
+    color: #d5b779;
+    font-style: italic;
+}
+
+.hero p {
+    color: #bbb5aa;
+    line-height: 1.9;
+    max-width: 520px;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 32px;
+    background: #d5b779;
+    color: #15130f;
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #f0d59b;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 110px 12%;
+}
+
+.section-label {
+    color: #d5b779;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.description {
+    color: #aaa49a;
+    line-height: 2;
+    max-width: 750px;
+    font-size: 14px;
+}
+
+.definition {
+    background: #191815;
+}
+
+.definition-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    line-height: 1.5;
+    color: #d5b779;
+    border-left: 2px solid #d5b779;
+    padding-left: 30px;
+}
+
+.topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 50px;
+}
+
+.card {
+    background: #191815;
+    border: 1px solid #353027;
+    padding: 35px 30px;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: #d5b779;
+    transform: translateY(-7px);
+}
+
+.card .number {
+    color: #d5b779;
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+.card p {
+    color: #aaa49a;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.perspectives {
+    background: #d5b779;
+    color: #17150f;
+}
+
+.perspectives .section-label {
+    color: #5d4824;
+}
+
+.perspectives .description {
+    color: #49402f;
+}
+
+.perspectives .card {
+    background: #e8d5aa;
+    border: 1px solid #b69a62;
+}
+
+.perspectives .card h3 {
+    color: #17150f;
+}
+
+.perspectives .card p {
+    color: #514735;
+}
+
+.perspectives .number {
+    color: #79602e;
+}
+
+.myths {
+    background: #191815;
+}
+
+.myth {
+    padding: 25px 0;
+    border-bottom: 1px solid #38342b;
+}
+
+.myth h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #d5b779;
+    margin-bottom: 12px;
+    font-weight: 400;
+}
+
+.myth p {
+    color: #aaa49a;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.reflection {
+    text-align: center;
+}
+
+.reflection p {
+    max-width: 650px;
+    margin: auto;
+    color: #aaa49a;
+    line-height: 2;
+    font-size: 14px;
+}
+
+footer {
+    padding: 35px;
+    text-align: center;
+    border-top: 1px solid #333027;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 700px) {
+    nav {
+        padding: 0 5%;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 10px;
+    }
+
+    .logo {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+
+    section {
+        padding: 75px 7%;
+    }
+
+    .definition-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero {
+        padding: 80px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">HYPERGAMY.</div>
+    <div>
+        <a href="#definition">ABOUT</a>
+        <a href="#concepts">CONCEPTS</a>
+        <a href="#perspectives">VIEWS</a>
+        <a href="#myths">MYTHS</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">RELATIONSHIPS • SOCIETY • HUMAN BEHAVIOR</div>
+
+        <h1>UNDERSTANDING <span>HYPERGAMY.</span></h1>
+
+        <p>
+            An exploration of relationship preferences, social status,
+            attraction, and the complex ways people choose their partners.
+            Beyond stereotypes lies a deeper conversation about human
+            relationships.
+        </p>
+
+        <a href="#definition" class="btn">DISCOVER THE CONCEPT →</a>
+    </div>
+</header>
+
+<section class="definition" id="definition">
+
+    <div class="definition-grid">
+
+        <div>
+            <div class="section-label">01 — THE DEFINITION</div>
+
+            <h2 class="section-title">What is Hypergamy?</h2>
+
+            <p class="description">
+                Hypergamy refers to the practice or tendency of choosing
+                a romantic or marital partner from a higher socioeconomic
+                status or social position than one's own.
+                <br><br>
+                The concept has historically appeared in discussions
+                about marriage, social class, wealth, education, and
+                social mobility. Today, it is also discussed in
+                conversations about modern dating and relationship
+                preferences.
+            </p>
+        </div>
+
+        <div class="quote">
+            "Understanding attraction requires looking beyond
+            appearances and examining the social influences
+            behind human relationships."
+        </div>
+
+    </div>
+</section>
+
+<section id="concepts">
+
+    <div class="section-label">02 — KEY IDEAS</div>
+    <h2 class="section-title">The Different Dimensions</h2>
+
+    <p class="description">
+        Hypergamy is often discussed through several social and
+        relationship-related factors.
+    </p>
+
+    <div class="topics">
+
+        <div class="card">
+            <div class="number">01</div>
+            <h3>Social Status</h3>
+            <p>
+                Social position, reputation, and influence can
+                affect how people perceive potential partners.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">02</div>
+            <h3>Financial Stability</h3>
+            <p>
+                Economic security and financial circumstances
+                may influence relationship preferences.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">03</div>
+            <h3>Education</h3>
+            <p>
+                Educational background and intellectual compatibility
+                can play a role in partner selection.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">04</div>
+            <h3>Social Mobility</h3>
+            <p>
+                Relationships can sometimes influence access to
+                new opportunities, networks, and social environments.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="perspectives" id="perspectives">
+
+    <div class="section-label">03 — SOCIAL PERSPECTIVES</div>
+    <h2 class="section-title">Different Ways to Understand It</h2>
+
+    <p class="description">
+        Hypergamy is a topic with different interpretations.
+        Its meaning and relevance depend on cultural, historical,
+        and individual circumstances.
+    </p>
+
+    <div class="topics">
+
+        <div class="card">
+            <div class="number">A</div>
+            <h3>Historical Perspective</h3>
+            <p>
+                In some societies, marriage was closely connected
+                to family status, wealth, inheritance, and social
+                position.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">B</div>
+            <h3>Modern Perspective</h3>
+            <p>
+                Modern discussions often connect hypergamy with
+                dating standards, financial independence, and
+                personal preferences.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">C</div>
+            <h3>Cultural Perspective</h3>
+            <p>
+                Expectations about marriage and social class differ
+                across cultures and generations.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="myths" id="myths">
+
+    <div class="section-label">04 — FACT VS. ASSUMPTION</div>
+    <h2 class="section-title">Common Misconceptions</h2>
+
+    <div class="myth">
+        <h3>01. Everyone practices hypergamy.</h3>
+        <p>
+            Not everyone chooses partners based on social or economic
+            position. Individual preferences vary significantly.
+        </p>
+    </div>
+
+    <div class="myth">
+        <h3>02. Hypergamy only concerns money.</h3>
+        <p>
+            Although financial status is frequently discussed,
+            the concept also involves social class, education,
+            prestige, and other status-related factors.
+        </p>
+    </div>
+
+    <div class="myth">
+        <h3>03. It is exclusive to women.</h3>
+        <p>
+            The term has historically been associated with women
+            marrying upward, but partner preferences and social
+            mobility can be examined across genders.
+        </p>
+    </div>
+
+    <div class="myth">
+        <h3>04. It determines relationship success.</h3>
+        <p>
+            A person's socioeconomic position does not guarantee
+            a healthy or successful relationship. Respect,
+            communication, compatibility, and trust also matter.
+        </p>
+    </div>
+
+</section>
+
+<section class="reflection">
+
+    <div class="section-label">05 — FINAL THOUGHT</div>
+
+    <h2 class="section-title">Beyond Social Status.</h2>
+
+    <p>
+        Hypergamy offers one way to examine how society,
+        economics, and personal preferences intersect in
+        relationships. However, people cannot be reduced to
+        a single dating theory. Every relationship involves
+        individual choices, circumstances, and values.
+    </p>
+
+    <br><br>
+
+    <a href="#home" class="btn">BACK TO TOP ↑</a>
+
+</section>
+
+<footer>
+    HYPERGAMY. — AN EXPLORATION OF HUMAN RELATIONSHIPS
+    <br><br>
+    EDUCATIONAL CONTENT • 2026
+</footer>
+
+</body>
+</html>
